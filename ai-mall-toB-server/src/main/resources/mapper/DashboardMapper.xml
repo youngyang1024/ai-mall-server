@@ -28,7 +28,7 @@
         WHERE pay_time IS NOT NULL
           AND pay_time >= DATE_SUB(CURDATE(), INTERVAL #{days} - 1 DAY)
           AND status IN (1, 2, 3, 5, 6)
-        GROUP BY DATE(pay_time)
+        GROUP BY DATE_FORMAT(pay_time, '%Y-%m-%d')
         ORDER BY date ASC
     </select>
 
